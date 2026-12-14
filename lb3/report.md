@@ -16,15 +16,7 @@
 - Node.js: v26.8.1
 - npm: 11.5.2
 - Test runner: Vitest 5.0.3
-
-Команди для скріншотів (каталог `lb3`):
-
-```text
-npx vitest run
-npm run coverage
-```
-
-Після coverage відкрити для аналізу гілок: `lb3/coverage/index.html`.
+- Каталог проєкту: `lb3`
 
 ## Test Object
 
@@ -139,6 +131,10 @@ test.for([
 
 Жодного Fail не виявлено: Actual Result збігся з Expected Result для всіх перевірок.
 
+Вивід `npx vitest run` у PowerShell (каталог `lb3`):
+
+![Прогін Vitest: 18 тестів Pass](screenshots/01-vitest-run.png)
+
 ## Coverage
 
 Прогін: `npm run coverage` (каталог `lb3`).
@@ -151,6 +147,12 @@ test.for([
 | Lines | 100% (11/11) |
 
 Vitest повідомив: «No files with missing coverage».
+
+Вивід `npm run coverage` у PowerShell:
+
+![Coverage report: 100% для shop-utils.js](screenshots/02-coverage.png)
+
+Для перегляду непокритих рядків по гілках локально можна відкрити `coverage/index.html` у браузері після прогону coverage.
 
 **Що залишилось поза тестами за змістом вимог:** інші некоректні варіанти `percent` (наприклад, −1) або `Infinity` не додавались окремо — гілки валідації вже покриті сценаріями з `NaN` і `percent = 101`. Coverage показує лише те, які рядки й умови виконувались під час прогону; він не доводить, що всі бізнес-вимоги вичерпні.
 
